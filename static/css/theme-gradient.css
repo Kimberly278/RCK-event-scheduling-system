@@ -1,0 +1,82 @@
+/* Theme overrides: white -> blue gradient UI */
+:root{
+  --theme-blue-1: #ffffff;
+  --theme-blue-2: #e6f3ff;
+  --theme-blue-3: #cfeaff;
+  --theme-accent: #0b3b66;
+}
+
+/* Page background */
+body.app {
+  background: linear-gradient(180deg, var(--theme-blue-1) 0%, var(--theme-blue-2) 45%, var(--theme-blue-3) 100%);
+  color: #053049;
+}
+
+/* Header */
+.app-header {
+  background: linear-gradient(90deg, var(--theme-blue-1), var(--theme-blue-2));
+  border-bottom: 1px solid rgba(11,59,102,0.06);
+  color: var(--theme-accent);
+}
+.app-header__logo {
+  color: var(--theme-accent) !important;
+  font-weight: 700;
+}
+.app-nav .app-nav__item, .app-nav .dropdown .dropdown-item {
+  color: var(--theme-accent) !important;
+}
+
+/* Sidebar */
+.app-sidebar {
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(230,243,255,0.6));
+  color: var(--theme-accent);
+}
+.app-menu__item {
+  color: var(--theme-accent) !important;
+}
+.app-menu__item:hover, .app-menu__item:focus {
+  background: rgba(11,59,102,0.06);
+}
+.app-menu__icon {
+  color: var(--theme-accent);
+}
+
+/* Tiles / panels */
+.tile, .widget-small {
+  background: rgba(255,255,255,0.95);
+  border: 1px solid rgba(11,59,102,0.06);
+  box-shadow: 0 1px 6px rgba(11,59,102,0.04);
+}
+.tile .tile-title-w-btn h3.title {
+  color: var(--theme-accent);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(180deg, #3a82d6, #0066cc);
+  border-color: #0066cc;
+}
+.btn-primary:hover {
+  background: linear-gradient(180deg, #2f6fb8, #005bb3);
+}
+
+/* Badges */
+.badge {
+  border-radius: 0.25rem;
+}
+
+/* Make content area slightly transparent to show gradient */
+.app-content {
+  background: transparent !important;
+}
+
+/* FullCalendar event popover readability */
+.fc-event, .fc-daygrid-event, .fc-timegrid-event {
+  color: #05293a !important;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 767px) {
+  .app-sidebar { display: none; }
+  body.app { background: linear-gradient(180deg, var(--theme-blue-1) 0%, var(--theme-blue-2) 60%); }
+}

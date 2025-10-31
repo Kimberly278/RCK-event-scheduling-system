@@ -1,0 +1,65 @@
+{% load static %}
+<script src="{% static 'js/js/jquery-3.3.1.min.js' %}"></script>
+<script src="{% static 'js/popper.js' %}"></script>
+<script src="{% static 'js/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+<!-- The javascript plugin to display page loading on top-->
+<script src="{% static 'js/plugins/pace.min.js'%}"></script>
+
+<!-- Notification button handler: posts to /notify/send-email/ and shows status -->
+<script>
+function getCookie(name) {
+	let cookieValue = null;
+	if (document.cookie && document.cookie !== '') {
+		const cookies = document.cookie.split(';');
+		for (let i = 0; i < cookies.length; i++) {
+			const cookie = cookies[i].trim();
+			// Does this cookie string begin with the name we want?
+			if (cookie.substring(0, name.length + 1) === (name + '=')) {
+				cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+				break;
+			}
+		}
+	}
+	return cookieValue;
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+	const btn = document.getElementById('sendNotifyBtn');
+	const statusEl = document.getElementById('notifyStatus');
+	if (!btn) return;
+	btn.addEventListener('click', function (e) {
+		e.preventDefault();
+		if (!confirm('Send notification emails to the configured distribution list?')) return;
+		statusEl.style.display = 'inline-block';
+		statusEl.textContent = 'Sending...';
+		btn.classList.add('disabled');
+		fetch('{% url "notify_send_email" %}', {
+			method: 'POST',
+			headers: {
+				'X-CSRFToken': getCookie('csrftoken'),
+				'Accept': 'application/json',
+			},
+			body: new URLSearchParams({})
+		}).then(r => r.json()).then(data => {
+			if (data && data.success) {
+				statusEl.textContent = 'Sent ✓';
+				statusEl.style.color = '#b8ffb0';
+			} else {
+				statusEl.textContent = 'Failed';
+				statusEl.style.color = '#ffb0b0';
+				console.error('Notify error', data);
+				alert('Failed to send notifications: ' + (data && data.message ? data.message : 'Unknown'));
+			}
+		}).catch(err => {
+			statusEl.textContent = 'Error';
+			statusEl.style.color = '#ffb0b0';
+			console.error(err);
+			alert('Error sending notifications. See console for details.');
+		}).finally(() => {
+			btn.classList.remove('disabled');
+			setTimeout(() => { statusEl.style.display = 'none'; }, 4000);
+		});
+	});
+});
+</script>
